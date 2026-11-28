@@ -13,6 +13,14 @@
 #  常用 icon：🎉 论文录用  🏆 获奖  🧑‍⚖️ 学术服务  🎤 报告/讲座  📢 招生  🎓 毕业
 # ============================================================================
 
+- date: 2026-11
+  icon: "🎉"
+  text: "*AgentHOI: Multi-Agent Reasoning for Human-Object-Interaction Video Generation via Implicit Representation Alignment* was accepted by **ACM TOG**. Congratulations to Ziyao Huang!"
+
+- date: 2026-11
+  icon: "🎉"
+  text: "*Inversion-Free Style Transfer with Dual Rectified Flows* was accepted by **IEEE TIP**. Congratulations to Yingying Deng!"
+
 - date: 2026-09
   icon: "🎉"
   text: "*Breaking the Uniformity Trap: Scaling Video Diffusion Model via SplitMoE* was accepted to **NeurIPS 2026** as a **Spotlight**. Congratulations to Yu Xu!"

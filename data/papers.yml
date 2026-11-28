@@ -1402,15 +1402,27 @@
     }
 
 
+# FT001 — accepted by ACM TOG (user confirmed 2026-11-28); id kept for existing links
 - title: 'AgentHOI: Multi-Agent Reasoning for Human-Object-Interaction Video Generation via Implicit Representation Alignment'
   image: /images/papers/FT001.jpg
-  authors: [Ziyao Huang, Shunkai Li, Juan Cao, Chenyu Li, Youliang Zhang, Zixiang Zhou, Cong Wang, Yuan Zhou, Qinglin Lu, Fan Tang]
+  authors: [Ziyao Huang, Shunkai Li, Juan Cao, Chengyu Li, Youliang Zhang, Zixiang Zhou, Cong Wang, Yuan Zhou, Qinglin Lu, Fan Tang]
   corresponding: [Fan Tang]
-  venue: arXiv
-  year: 2026
+  venue: ACM TOG
+  id: agenthoi-2026
+  publication_status: accepted_unpublished
   links:
     arxiv: https://arxiv.org/abs/2607.22241
   scholar: WbkHhVStYXYC
+  bibtex: |
+    @unpublished{huang2026agenthoi,
+      title = {AgentHOI: Multi-Agent Reasoning for Human-Object-Interaction Video Generation via Implicit Representation Alignment},
+      author = {Ziyao Huang and Shunkai Li and Juan Cao and Chengyu Li and Youliang Zhang and Zixiang Zhou and Cong Wang and Yuan Zhou and Qinglin Lu and Fan Tang},
+      journal = {ACM Transactions on Graphics},
+      eprint = {2607.22241},
+      archivePrefix = {arXiv},
+      note = {Accepted for publication in ACM Transactions on Graphics; not yet published},
+      url = {https://arxiv.org/abs/2607.22241}
+    }
 
 - title: 'StreamHOI: Interaction-aware Temporal Memory Adaptation for Streaming HOI Video Generation'
   image: /images/papers/FT002.jpg
