@@ -219,11 +219,13 @@ Windows 可以直接双击 `preview.bat`。预览运行时，保存 `data/` 下�
 
 ## 六、引用数和 star 数
 
-- 每天北京时间凌晨自动运行（`.github/workflows/deploy.yml`），抓取 Google Scholar 个人主页和各论文代码仓库的 star 数，然后重新发布网站。
+- Google Scholar 采用本机每天同步，GitHub Actions 每天继续更新代码仓库 star 数并发布网站。
 - 数据保存在仓库的 `metrics` 分支（机器人只往那里提交，不会在 `master` 上产生自动提交，本地 push 不会冲突）。
-- Google 偶尔会拦截 GitHub 服务器的访问。这时会保留上一次的数据，网站照常显示。
-  如果经常失败，可以注册 [SerpAPI](https://serpapi.com)（免费额度每月 100 次），在仓库 **Settings → Secrets and variables → Actions** 中添加名为 `SERPAPI_KEY` 的密钥，抓取失败时会自动改用它。
-- 想立刻更新：仓库 **Actions → Build & Deploy → Run workflow**。
+- 本机任务名 `FanTang Homepage Scholar Sync`：北京时间每天 03:15 运行；登录 Windows 后延迟两分钟补跑，12 小时内已核验成功则跳过重复。需要电脑开机、联网并保持当前用户登录；锁屏不影响，关机/睡眠期间不会唤醒，恢复可用后补跑。失败后每 15 分钟重试，最多三次。
+- 本机运行 `scripts/sync_local_scholar.py`，沿用 Git 凭据管理器中的 GitHub 登录，不存储额外密码或令牌。只修改远端 `metrics` 分支，保留同期最新 star 数据；自动触发发布，核对线上引用数和日期后才记为成功，不改本地主分支工作区。
+- 任务安装脚本在知识库 `99_维护工具/configure_homepage_scholar_task.ps1`；日志和最近核验状态在 `99_维护工具/.cache/homepage-metrics/`。安装时使用明确的 `+08:00` 时区，避免这台电脑的系统时区影响北京时间。
+- 想立刻更新：在本机任务计划程序运行上述任务；或在仓库目录运行 `python scripts/sync_local_scholar.py --state-dir "知识库/99_维护工具/.cache/homepage-metrics" --force`。直接点 GitHub 的 Run workflow 只重试服务器抓取，仍可能被 Google 拦截。
+- GitHub 抓取失败时保留现有数据；若最后成功读取已超过 72 小时，Actions 显示失败并给出原因，网站仍照常发布。成功读取即更新时间，即使引用数未变也能确认数据仍在核验。以后如需增加 [SerpAPI](https://serpapi.com) 备用源，可在仓库 Actions secrets 添加 `SERPAPI_KEY`；当前本机方案无须此密钥。
 - 每次构建的日志里会列出“Google Scholar 上有、但 `papers.yml` 里没有”的论文，方便查漏补缺。
 - 个别论文标题和 Scholar 上差别较大导致匹配不到时，日志会提示；在该论文下加一行 `scholar: xxxx` 即可（`xxxx` 是 Scholar 论文详情页网址中 `citation_for_view=PdKElfwAAAAJ:` 后面的部分）。
 

@@ -26,6 +26,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      metrics_outcome: ${{ steps.refresh_metrics.outcome }}
     steps:
       - uses: actions/checkout@v6
 
@@ -37,6 +39,9 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Run tests
+        run: python -m unittest discover -s tests
+
       - name: Use latest metrics from the metrics branch
         run: |
           if git fetch --depth=1 origin metrics 2>/dev/null; then
@@ -47,6 +52,7 @@ jobs:
           fi
 
       - name: Update citations & GitHub stars
+        id: refresh_metrics
         if: github.event_name != 'push'
         continue-on-error: true
         env:
@@ -79,6 +85,17 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+
+  metrics-health:
+    name: Check metrics freshness
+    needs: build
+    if: always() && needs.build.outputs.metrics_outcome == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report stale metrics without blocking website deployment
+        run: |
+          echo '::error::引用缓存已超过 72 小时未成功更新，或 GitHub star 更新失败。网站继续使用已有数据发布；请检查 build 中的引用更新日志。'
+          exit 1
 
   deploy:
     needs: build

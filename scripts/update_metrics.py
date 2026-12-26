@@ -12,7 +12,7 @@ GitHub Actions 每天自动运行，一般不需要手动执行。手动运行�
 数据来源与容错：
   * Scholar：直接读取 Google Scholar 个人主页（site.yml → scholar_id）。
     GitHub 的服务器偶尔会被 Google 拦截；这时如果配置了 SERPAPI_KEY 环境变量，
-    会改用 SerpAPI（serpapi.com，免费额度每月 100 次，足够每天一次）。
+    会改用 SerpAPI；也可由本机定时任务更新 metrics 分支。
     都失败时保留上一次的数据，网站照常显示，不会清空。
   * GitHub：用 GitHub API 读取 papers.yml 中 links.code 指向的仓库 star 数。
     设置 GITHUB_TOKEN 环境变量可提高频率上限（Actions 里会自动提供）。
@@ -51,6 +51,27 @@ def now_iso() -> str:
 
 def today() -> str:
     return dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date().isoformat()  # 北京时间
+
+
+def safe_error(error: Exception) -> str:
+    """请求异常可能包含带 api_key 的 URL，输出前移除密钥。"""
+    message = str(error)
+    key = os.environ.get("SERPAPI_KEY")
+    if key:
+        message = message.replace(key, "[redacted]")
+    return re.sub(r"(?i)(api_key=)[^&\s]+", r"\1[redacted]", message)
+
+
+def scholar_is_fresh(metrics: dict, max_hours: int = 72, *, at=None) -> bool:
+    value = (metrics.get("scholar") or {}).get("fetched_at")
+    try:
+        fetched = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if fetched.tzinfo is None:
+            return False
+        age = (at or dt.datetime.now(dt.timezone.utc)) - fetched
+        return dt.timedelta(minutes=-5) <= age <= dt.timedelta(hours=max_hours)
+    except (AttributeError, TypeError, ValueError):
+        return False
 
 
 def load_json(path: Path) -> dict:
@@ -161,19 +182,19 @@ def update_scholar(metrics: dict, profile_id: str) -> tuple[bool, str]:
     try:
         data = fetch_scholar_direct(profile_id)
     except Exception as e:
-        errors.append(f"直接抓取失败：{e}")
+        errors.append(f"直接抓取失败：{safe_error(e)}")
         key = os.environ.get("SERPAPI_KEY")
         if key:
             try:
                 data = fetch_scholar_serpapi(profile_id, key)
             except Exception as e2:
-                errors.append(f"SerpAPI 失败：{e2}")
+                errors.append(f"SerpAPI 失败：{safe_error(e2)}")
         else:
             errors.append("未配置 SERPAPI_KEY，跳过备用来源")
     if not data:
         return False, "；".join(errors) + "。保留上次的数据。"
-    st = data["stats"] + [0] * 6
-    if not data["papers"] or st[0] <= 0:
+    st = data["stats"]
+    if len(st) < 6 or not data["papers"] or st[0] <= 0:
         return False, "抓到的数据为空，保留上次的数据。"
     if old.get("citations") and st[0] < old["citations"] * 0.7:
         return False, f"新数据总引用 {st[0]} 远低于上次的 {old['citations']}，疑似抓取不完整，保留上次的数据。"
@@ -183,10 +204,7 @@ def update_scholar(metrics: dict, profile_id: str) -> tuple[bool, str]:
         "i10_index": st[4], "i10_index_recent": st[5],
         "papers": sorted(data["papers"], key=lambda r: (-r["cites"], r["title"])),
     }
-    changed = {k: v for k, v in new.items() if k not in ("updated", "fetched_at", "source")} != \
-              {k: v for k, v in old.items() if k not in ("updated", "fetched_at", "source")}
-    if not changed:
-        new["updated"], new["fetched_at"] = old.get("updated", new["updated"]), old.get("fetched_at", new["fetched_at"])
+    # 成功读取即记录实际核验时间，即使数字没变也能区分“已核验”和“停更”。
     metrics["scholar"] = new
     delta = st[0] - int(old.get("citations") or 0)
     return True, f"总引用 {st[0]}（{'+' if delta >= 0 else ''}{delta}），h-index {st[2]}，{len(new['papers'])} 篇论文（来源 {data['source']}）"
@@ -261,6 +279,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", choices=["scholar", "github"])
     ap.add_argument("--pick-newer", metavar="FILE", help="合并另一份 metrics.json 中较新的部分后退出")
+    ap.add_argument("--max-scholar-age-hours", type=int, default=72,
+                    help="抓取失败且缓存超过此时长则返回失败；默认 72 小时")
     args = ap.parse_args()
     if args.pick_newer:
         pick_newer(Path(args.pick_newer))
@@ -268,17 +288,28 @@ def main():
     site = yaml.safe_load((ROOT / "data" / "site.yml").read_text(encoding="utf-8")) or {}
     metrics = load_json(METRICS)
     before = copy.deepcopy(metrics)
-    lines = []
+    lines, problems, fatal = [], [], False
     if args.only in (None, "scholar"):
         pid = site.get("scholar_id")
         if pid:
             ok, msg = update_scholar(metrics, pid)
             lines.append(f"{'✓' if ok else '✗'} Google Scholar：{msg}")
+            if not ok:
+                stale = not scholar_is_fresh(metrics, args.max_scholar_age_hours)
+                fatal |= stale
+                last = (metrics.get("scholar") or {}).get("fetched_at") or "无"
+                problems.append(("error" if stale else "warning",
+                                 f"Google Scholar 本轮抓取失败；上次成功读取 {last}。{msg}"))
         else:
             lines.append("· site.yml 中没有 scholar_id，跳过引用数")
+            fatal = True
+            problems.append(("error", "site.yml 中没有 scholar_id，无法更新引用数"))
     if args.only in (None, "github"):
         ok, msg = update_github(metrics)
         lines.append(f"{'✓' if ok else '✗'} GitHub：{msg}")
+        if not ok:
+            fatal = True
+            problems.append(("error", f"GitHub star 更新失败：{msg}"))
     for l in lines:
         print(l)
     if metrics != before:
@@ -290,7 +321,14 @@ def main():
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
             f.write("### 引用数 / star 数更新\n\n" + "\n".join(f"- {l}" for l in lines) + "\n")
+            for level, message in problems:
+                f.write(f"\n**{level.upper()}**：{message}\n")
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        for level, message in problems:
+            escaped = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            print(f"::{level} title=Metrics refresh::{escaped}")
+    return 1 if fatal else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
