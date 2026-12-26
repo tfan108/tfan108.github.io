@@ -51,6 +51,11 @@
 - section: Research Projects (As PI / Lead)
   icon: diagram-project
   items:
+    - title: Beijing Natural Science Foundation–Haidian Joint Fund (Key Project)
+      role: Project Leader
+      badge: 3M RMB
+      details:
+        - "“2D-3D Collaborative Methods for Video Generation and Editing under Sparse Control”"
     - title: National Natural Science Foundation of China (General Program)
       role: Project Leader
       date: 2026.01 – 2029.12
