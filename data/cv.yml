@@ -13,102 +13,165 @@
 # ============================================================================
 
 - section: Education
+  section_zh: 教育经历
   icon: graduation-cap
   items:
     - title: Ph.D. in Pattern Recognition and Intelligent Systems
+      title_zh: 模式识别与智能系统，博士
       org: Institute of Automation, Chinese Academy of Sciences (CASIA)
+      org_zh: 中国科学院自动化研究所
       date: 2013.09 – 2019.07
       details:
         - National Laboratory of Pattern Recognition (NLPR), Multimedia Computing Group.
         - "Advisors: Prof. Baogang Hu and Prof. Weiming Dong."
+      details_zh:
+        - 模式识别国家重点实验室，多媒体计算研究组。
+        - 导师：胡包钢研究员、董未名研究员。
     - title: Visiting Ph.D. Student
+      title_zh: 联合培养博士研究生
       org: University of Konstanz, Germany
+      org_zh: 德国康斯坦茨大学
       date: 2017.09 – 2018.09
       details:
         - Hosted by Prof. Oliver Deussen.
+      details_zh:
+        - 合作导师：Oliver Deussen 教授。
     - title: B.S. in Computer Science
+      title_zh: 计算机科学，学士
       org: North China Electric Power University
+      org_zh: 华北电力大学
       date: 2009.09 – 2013.07
 
 - section: Work Experience
+  section_zh: 工作经历
   icon: briefcase
   items:
     - title: Professor
+      title_zh: 教授
       org: School of Computer and Communication Engineering, University of Science and Technology Beijing (USTB)
+      org_zh: 北京科技大学计算机与通信工程学院
       date: 2026.09 – Present
     - title: Associate Professor / Master's Supervisor
+      title_zh: 副研究员／硕士生导师
       org: Institute of Computing Technology, Chinese Academy of Sciences (ICT, CAS)
+      org_zh: 中国科学院计算技术研究所
       date: 2022.08 – 2026.08
       details:
         - Recognized as "Outstanding Researcher" of ICT-CAS in 2023.
+      details_zh:
+        - 2023 年获中国科学院计算技术研究所“优秀科研人员”荣誉。
     - title: Assistant Professor / Doctoral Supervisor
+      title_zh: 助理教授／博士生导师
       org: School of Artificial Intelligence, Jilin University
+      org_zh: 吉林大学人工智能学院
       date: 2020.06 – 2022.07
     - title: R&D Engineer / Director
+      title_zh: 研发工程师／研发总监
       org: Fosafer Inc.
       date: 2019.07 – 2020.05
 
 - section: Research Projects (As PI / Lead)
+  section_zh: 主持或牵头科研项目
   icon: diagram-project
   items:
     - title: Beijing Natural Science Foundation–Haidian Joint Fund (Key Project)
+      title_zh: 北京市自然科学基金—海淀联合基金重点项目
       role: Project Leader
+      role_zh: 项目负责人
       badge: 3M RMB
       details:
         - "“2D-3D Collaborative Methods for Video Generation and Editing under Sparse Control”"
+      details_zh:
+        - 《二维三维协同的稀疏可控视频生成与编辑方法研究》
     - title: National Natural Science Foundation of China (General Program)
+      title_zh: 国家自然科学基金面上项目
       role: Project Leader
+      role_zh: 项目负责人
       date: 2026.01 – 2029.12
       badge: 500k RMB
       details:
         - "“Research on Key Technologies of Interactive Digital Human Video Generation based on 2D-3D Mutual Optimization”"
+      details_zh:
+        - 《基于2D-3D互优化的交互式数字人视频生成关键技术研究》
     - title: National Natural Science Foundation of China (Youth Program)
+      title_zh: 国家自然科学基金青年项目
       role: Project Leader
+      role_zh: 项目负责人
       date: 2022.01 – 2024.12
       badge: 300k RMB
       details:
         - "“Research on Stylized Image Generation Guided by Heterogeneous Control Conditions”"
+      details_zh:
+        - 《异构控制条件引导的风格化图像生成研究》
     - title: Beijing Science & Technology Project
+      title_zh: 北京市科技计划课题
       role: Topic Leader
+      role_zh: 课题负责人
       badge: 1.2M RMB
       details:
         - "“Research on Controllable, Interactive, and High-quality Multimodal Information Generation”"
+      details_zh:
+        - 《可控、交互与高质量多模态信息生成研究》
     - title: Tencent Rhino-Bird Focus Research Program
+      title_zh: 腾讯犀牛鸟专项研究计划
       role: Project Leader
+      role_zh: 项目负责人
       date: "2025"
       badge: 300k RMB
       details:
         - "“Research on Image Editing Technology Based on Text Instructions”"
+      details_zh:
+        - 《基于文本指令的图像编辑技术研究》
     - title: National Key R&D Program
+      title_zh: 国家重点研发计划
       role: Sub-project Leader
+      role_zh: 子课题负责人
       date: 2022.09 – 2024.12
       badge: 690k RMB
       details:
         - "“Key Technologies for Governance of the Whole Chain of Fake Information”"
+      details_zh:
+        - 《虚假信息全链条治理关键技术》
 
 - section: Academic Service
+  section_zh: 学术服务
   icon: users
   items:
     - title: Program Committee Member
+      title_zh: 程序委员会委员
       details:
         - "**SIGGRAPH Asia 2026**, **Pacific Graphics 2026**, **SIGGRAPH Asia 2025**"
     - title: Reviewer Recognition
+      title_zh: 审稿荣誉
       details:
-        - "**CVPR:** Outstanding Reviewer"
-        - "**ICML:** Gold Reviewer"
+        - "**CVPR 2021:** Outstanding Reviewer"
+        - "**ICML 2026:** Gold Reviewer"
+      details_zh:
+        - "**CVPR 2021**：优秀审稿人（Outstanding Reviewer）"
+        - "**ICML 2026**：金牌审稿人（Gold Reviewer）"
     - title: Journal / Conference Reviewer
+      title_zh: 期刊与会议审稿人
       details:
         - "**Conferences:** SIGGRAPH, CVPR, ICCV, NeurIPS, ICML, ICLR, ECCV, AAAI, ACM MM."
         - "**Journals:** IJCV, ACM TOG, IEEE T-PAMI, TVCG, TIP, TMM, TWC."
+      details_zh:
+        - "**会议**：SIGGRAPH、CVPR、ICCV、NeurIPS、ICML、ICLR、ECCV、AAAI、ACM MM。"
+        - "**期刊**：IJCV、ACM TOG、IEEE T-PAMI、TVCG、TIP、TMM、TWC。"
 
 - section: Teaching
+  section_zh: 教学经历
   icon: chalkboard-user
   items:
     - title: Primary Instructor
+      title_zh: 主讲教师
       org: University of Chinese Academy of Sciences (UCAS)
+      org_zh: 中国科学院大学
       details:
         - "*Multimedia Technology* (Spring 2023-2024 / Spring 2024-2025), School of Computer Science & Technology."
         - "*Multimedia Technology* (Autumn 2023-2024 / Spring 2024-2025), HIAS."
+      details_zh:
+        - 《多媒体技术》（2023—2024／2024—2025 学年春季），计算机科学与技术学院。
+        - 《多媒体技术》（2023—2024 学年秋季／2024—2025 学年春季），杭州高等研究院。
 
 # 想显示获奖信息，删掉下面各行开头的 # 即可
 # - section: Honors & Awards

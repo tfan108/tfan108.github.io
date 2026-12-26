@@ -5,6 +5,7 @@
 title: 唐帆（Fan Tang）                # 浏览器标签页 & 左上角显示的站点名
 url: https://tfan108.github.io
 description: Fan Tang's academic homepage — image & video generation, 2D digital humans, image editing and digital art.
+description_zh: 唐帆的学术主页：图像与视频生成、二维数字人、图像编辑与数字艺术。
 google_analytics: G-WR92VXEX4W        # 不需要统计就留空
 
 # 左侧个人信息栏
@@ -13,9 +14,13 @@ author:
   name_zh: 唐帆
   avatar: /images/avatar.jpg          # 换头像：把图片放进 static/images/，改这里的文件名
   position: Professor
+  position_zh: 教授
   affiliation: School of Computer and Communication Engineering, University of Science and Technology Beijing
+  affiliation_zh: 北京科技大学计算机与通信工程学院
   affiliation_short: University of Science and Technology Beijing
+  affiliation_short_zh: 北京科技大学
   location: Beijing, China
+  location_zh: 中国，北京
   email: tfan.108@gmail.com
   links:                              # 支持 scholar / github / orcid / dblp / semantic_scholar / zhihu / linkedin / twitter / homepage
     scholar: https://scholar.google.com/citations?user=PdKElfwAAAAJ&hl=en
@@ -30,21 +35,27 @@ scholar_id: PdKElfwAAAAJ
 # 顶部导航
 nav:
   - title: Publications
+    title_zh: 论文成果
     url: /publications/
   - title: Team
+    title_zh: 团队成员
     url: /team/
   - title: News
+    title_zh: 最新动态
     url: /news/
   - title: CV
+    title_zh: 个人履历
     url: /cv/
 
 # 首页
 home:
   tagline: Making pixels dance and GPUs scream for a living.
+  tagline_zh: 让像素起舞，让 GPU 忙起来。
   news_count: 8                       # 首页显示最近几条新闻，其余在 /news/ 页面
   # 代表性工作：papers 里写论文标题的开头几个词（不区分大小写），会自动链接到对应论文
   representative:
     - title: 2D Digital Human
+      title_zh: 二维数字人
       icon: "👤"
       image: /images/representative-works/2d-digital-human.jpg
       text: ""
@@ -54,6 +65,7 @@ home:
         - "HOMA:"
         - Identity-preserving face swapping
     - title: Image Editing
+      title_zh: 图像编辑
       icon: "🖼️"
       image: /images/representative-works/image-editing.jpg
       text: ""
@@ -63,6 +75,7 @@ home:
         - In-Context Brush
         - Multi-turn Consistent Image Editing
     - title: Digital Arts
+      title_zh: 数字艺术
       icon: "🎭"
       image: /images/representative-works/digital-arts.jpg
       text: ""
@@ -82,6 +95,7 @@ publications:
     - label: ACM TOG/SIGGRAPH (Asia)
       venues: [ACM TOG, SIGGRAPH, SIGGRAPH Asia]
     - label: IEEE Transactions
+      label_zh: IEEE 汇刊
       name_prefix: IEEE Transactions
     - label: ICML/ICLR/NeurIPS
       venues: [ICML, ICLR, NeurIPS]
@@ -91,13 +105,19 @@ team:
   groups:
     - key: faculty
       title: Faculty
+      title_zh: 教师
     - key: postdoc
       title: Postdocs
+      title_zh: 博士后
     - key: phd
       title: Ph.D. Students
+      title_zh: 博士研究生
     - key: master
       title: Master Students
+      title_zh: 硕士研究生
     - key: intern
       title: Research Interns
+      title_zh: 科研实习生
     - key: alumni
       title: Alumni
+      title_zh: 毕业成员

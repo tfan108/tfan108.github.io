@@ -1,9 +1,9 @@
 {% set a = site.author %}
 {% set link_icons = {'scholar': ('google-scholar', 'Google Scholar'), 'github': ('github', 'GitHub'), 'orcid': ('orcid', 'ORCID'), 'dblp': ('ai-dblp', 'DBLP'), 'semantic_scholar': ('ai-semantic-scholar', 'Semantic Scholar'), 'zhihu': ('zhihu', 'Zhihu'), 'linkedin': ('linkedin', 'LinkedIn'), 'twitter': ('x-twitter', 'X / Twitter'), 'homepage': ('globe', 'Homepage'), 'youtube': ('youtube', 'YouTube'), 'bilibili': ('bilibili', 'Bilibili')} %}
 <div class="profile">
-  <a class="avatar-link" href="/"><img class="avatar" src="{{ a.avatar }}" alt="{{ a.name }}" width="240" height="240"></a>
+  <a class="avatar-link" href="{{ url('/') }}"><img class="avatar" src="{{ a.avatar }}" alt="{{ a.name_zh if locale == 'zh' and a.name_zh else a.name }}" width="240" height="240"></a>
   <div class="profile-id">
-    <p class="profile-name">{{ a.name }}{% if a.name_zh %} <span class="zh">{{ a.name_zh }}</span>{% endif %}</p>
+    <p class="profile-name">{% if locale == 'zh' and a.name_zh %}{{ a.name_zh }} <span class="zh">{{ a.name }}</span>{% else %}{{ a.name }}{% if a.name_zh %} <span class="zh">{{ a.name_zh }}</span>{% endif %}{% endif %}</p>
     <p class="profile-position">{{ a.position }}</p>
   </div>
 </div>
@@ -17,9 +17,9 @@
   {% endfor %}
 </ul>
 {% if scholar.citations %}
-<a class="profile-stats" href="{{ a.links.scholar if a.links and a.links.scholar else '#' }}" title="Google Scholar, updated {{ scholar.updated }}">
-  <span><strong>{{ '{:,}'.format(scholar.citations) }}</strong>Citations</span>
-  <span><strong>{{ scholar.h_index }}</strong>h-index</span>
-  <span><strong>{{ scholar.i10_index }}</strong>i10-index</span>
+<a class="profile-stats" href="{{ a.links.scholar if a.links and a.links.scholar else '#' }}" title="Google Scholar · {{ tr('last_updated') }} {{ scholar.updated }}">
+  <span><strong>{{ '{:,}'.format(scholar.citations) }}</strong>{{ tr('citations') }}</span>
+  <span><strong>{{ scholar.h_index }}</strong>{{ tr('h_index') }}</span>
+  <span><strong>{{ scholar.i10_index }}</strong>{{ tr('i10_index') }}</span>
 </a>
 {% endif %}

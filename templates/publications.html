@@ -1,32 +1,32 @@
 {% extends 'base.html' %}
 {% block content %}
-<h1 class="page-title">Publications</h1>
+<h1 class="page-title">{{ tr('publications') }}</h1>
 <div class="stat-row">
-  <div class="stat"><strong>{{ stats.papers }}</strong><span>Papers</span></div>
-  {% if stats.top %}<div class="stat" title="In parentheses: first-author or corresponding-author papers"><strong>{{ stats.top }} ({{ stats.top_mine }})</strong><span>CCF-A / IEEE·ACM Trans.</span></div>{% endif %}
-  {% if scholar.citations %}<div class="stat"><strong>{{ '{:,}'.format(scholar.citations) }}</strong><span>Citations</span></div>{% endif %}
-  {% if scholar.h_index %}<div class="stat"><strong>{{ scholar.h_index }}</strong><span>h-index</span></div>{% endif %}
-  {% if stats.stars %}<div class="stat"><strong>{{ '{:,}'.format(stats.stars) }}</strong><span>GitHub stars</span></div>{% endif %}
+  <div class="stat"><strong>{{ stats.papers }}</strong><span>{{ tr('papers') }}</span></div>
+  {% if stats.top %}<div class="stat" title="{{ tr('top_title') }}"><strong>{{ stats.top }} ({{ stats.top_mine }})</strong><span>{{ tr('top_label') }}</span></div>{% endif %}
+  {% if scholar.citations %}<div class="stat"><strong>{{ '{:,}'.format(scholar.citations) }}</strong><span>{{ tr('citations') }}</span></div>{% endif %}
+  {% if scholar.h_index %}<div class="stat"><strong>{{ scholar.h_index }}</strong><span>{{ tr('h_index') }}</span></div>{% endif %}
+  {% if stats.stars %}<div class="stat"><strong>{{ '{:,}'.format(stats.stars) }}</strong><span>{{ tr('stars') }}</span></div>{% endif %}
 </div>
 {% if stats.accepted_unpublished %}
-<p class="pub-legend">Total includes {{ stats.accepted_unpublished }} accepted paper{{ 's' if stats.accepted_unpublished != 1 else '' }} awaiting publication{% if stats.preprints %} and {{ stats.preprints }} preprints{% endif %}. Accepted papers are listed separately below.</p>
+<p class="pub-legend">{{ tr('accepted_notice', accepted=stats.accepted_unpublished, preprints=stats.preprints) }}</p>
 {% endif %}
 
 <div class="pub-toolbar">
   <label class="search">
     {{ icon('magnifying-glass') }}
-    <input type="search" id="pub-search" placeholder="Search by title, author, venue or year" autocomplete="off" aria-label="Search publications">
+    <input type="search" id="pub-search" placeholder="{{ tr('search') }}" autocomplete="off" aria-label="{{ tr('search') }}">
   </label>
-  <nav class="year-jump" aria-label="Jump to year">
+  <nav class="year-jump" aria-label="{{ tr('jump_year') }}">
     {% for g in groups %}<a href="#{{ g.id }}">{{ ('≤ ' ~ g.title.split(' ')[0]) if ' and earlier' in g.title else g.title }}</a>{% endfor %}
   </nav>
 </div>
 {% if filters %}
-<div class="pub-filters" role="group" aria-label="Filter by venue">
+<div class="pub-filters" role="group" aria-label="{{ tr('filter_venue') }}">
   {% for f in filters if f.count %}<button type="button" class="chip" data-filter="{{ f.id }}" aria-pressed="false">{{ f.label }} <span class="chip-count">{{ f.count }}</span></button>{% endfor %}
 </div>
 {% endif %}
-<p class="pub-legend"><sup>*</sup> Equal contribution &nbsp;&nbsp; <sup class="corr">✉</sup> Corresponding author &nbsp;&nbsp; <span class="search-count" aria-live="polite"></span></p>
+<p class="pub-legend"><sup>*</sup> {{ tr('equal') }} &nbsp;&nbsp; <sup class="corr">✉</sup> {{ tr('corresponding') }} &nbsp;&nbsp; <span class="search-count" data-template="{{ tr('matching', count='{count}') }}" aria-live="polite"></span></p>
 
 {% for g in groups %}
 <section class="pub-group" id="{{ g.id }}">
@@ -36,8 +36,8 @@
   {% endfor %}
 </section>
 {% endfor %}
-<p class="pub-empty" hidden>No matching papers.</p>
+<p class="pub-empty" hidden>{{ tr('no_matching') }}</p>
 {% if scholar.updated %}
-<p class="data-note">Citation counts from <a href="{{ site.author.links.scholar }}">Google Scholar</a>, updated {{ scholar.updated }}. GitHub stars updated {{ (metrics.github or {}).updated or '—' }}.</p>
+<p class="data-note"><a href="{{ site.author.links.scholar }}">{{ tr('citation_note', scholar=scholar.updated, github=(metrics.github or {}).updated or '—') }}</a></p>
 {% endif %}
 {% endblock %}

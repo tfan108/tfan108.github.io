@@ -80,6 +80,9 @@ jobs:
       - name: Build site
         run: python build.py
 
+      - name: Verify bilingual pages and shared publications
+        run: python scripts/verify_bilingual_site.py
+
       - uses: actions/configure-pages@v6
 
       - uses: actions/upload-pages-artifact@v5

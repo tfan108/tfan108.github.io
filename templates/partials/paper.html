@@ -1,5 +1,5 @@
 {% set v = p.venue_info %}
-<article class="pub{% if p.thumb %} has-thumb{% endif %}" id="{{ p.id }}" data-filters="{{ p.filters|join(' ') }}" data-search="{{ (p.title ~ ' ' ~ p.authors|join(', ') ~ ' ' ~ v.key ~ ' ' ~ v.name ~ ' ' ~ (p.year or '') ~ ' ' ~ p.note ~ (' accepted not yet published' if p.is_accepted else ''))|lower }}">
+<article class="pub{% if p.thumb %} has-thumb{% endif %}" id="{{ p.id }}" data-filters="{{ p.filters|join(' ') }}" data-search="{{ (p.title ~ ' ' ~ p.authors|join(', ') ~ ' ' ~ p.author_aliases|join(' ') ~ ' ' ~ v.key ~ ' ' ~ v.name ~ ' ' ~ (p.year or '') ~ ' ' ~ p.note ~ (' accepted not yet published 已接收 未发表' if p.is_accepted else '') ~ (' 预印本' if v.type == 'preprint' else ''))|lower }}">
   {% if p.thumb %}
   <a class="pub-thumb" href="{{ p.primary or ('#' ~ p.id) }}" tabindex="-1" aria-hidden="true"><img src="{{ p.thumb }}" alt="" width="480" height="360" loading="lazy" decoding="async"></a>
   {% endif %}
@@ -10,14 +10,14 @@
     </h3>
     <p class="pub-authors">
       {%- for a in p.authors -%}
-      <span class="author{% if a in site.me %} me{% endif %}">{{ a }}{% if a in p.equal %}<sup title="Equal contribution">*</sup>{% endif %}{% if a in p.corresponding %}<sup class="corr" title="Corresponding author">✉</sup>{% endif %}</span>{% if not loop.last %}, {% endif %}
+      <span class="author{% if a in site.me %} me{% endif %}">{{ a }}{% if a in p.equal %}<sup title="{{ tr('equal') }}">*</sup>{% endif %}{% if a in p.corresponding %}<sup class="corr" title="{{ tr('corresponding') }}">✉</sup>{% endif %}</span>{% if not loop.last %}, {% endif %}
       {%- endfor -%}
     </p>
     <p class="pub-venue">
       {% if v.rank %}<span class="badge rank rank-{{ v.rank|lower|replace(' ', '-') }}">{{ v.rank }}</span>{% endif %}
       {% if p.note %}<span class="badge note">{{ p.note }}</span>{% endif %}
       {% if p.is_accepted %}
-        <span class="badge note">Accepted, not yet published</span>
+        <span class="badge note">{{ tr('accepted') }}</span>
         <em>{{ v.name }}</em>
       {% elif v.type == 'preprint' %}
         {% set arx = p.links.arxiv.split('/')[-1] if p.links.arxiv else '' %}
@@ -30,22 +30,23 @@
       {% for k, url in p.links.items() if k != 'pdf' or not p.download_pdf %}
       {% set meta = link_meta.get(k, (k|capitalize, 'link')) %}
       {% if k == 'code' %}
-      <a class="btn btn-code" href="{{ url }}" rel="noopener">{{ icon('github' if p.repo else 'code') }}Code{% if p.stars %}<span class="stars" title="GitHub stars">{{ icon('star') }}{{ p.stars|num }}</span>{% endif %}</a>
+      <a class="btn btn-code" href="{{ url }}" rel="noopener">{{ icon('github' if p.repo else 'code') }}{{ tr('code') }}{% if p.stars %}<span class="stars" title="{{ tr('stars') }}">{{ icon('star') }}{{ p.stars|num }}</span>{% endif %}</a>
       {% else %}
-      <a class="btn" href="{{ url }}" rel="noopener">{{ icon(meta[1]) }}{{ meta[0] }}</a>
+      <a class="btn" href="{{ url }}" rel="noopener">{{ icon(meta[1]) }}{{ tr('link_' ~ k, fallback=meta[0]) }}</a>
       {% endif %}
       {% endfor %}
       <button class="btn bib-toggle" type="button" aria-expanded="false" aria-controls="bib-{{ p.id }}">{{ icon('quote-left') }}BibTeX</button>
       {% if p.download_pdf %}
-      <a class="btn btn-pdf" href="{{ p.download_pdf.url }}" download="{{ p.download_pdf.filename }}" title="Download PDF: {{ p.download_pdf.version_label }}; {{ p.download_pdf.size_label }}" aria-label="Download PDF: {{ p.title }} ({{ p.download_pdf.version_label }})">{{ icon('file-pdf') }}PDF</a>
+      {% set version = ui.versions.get(p.download_pdf.version_label, p.download_pdf.version_label) %}
+      <a class="btn btn-pdf" href="{{ p.download_pdf.url }}" download="{{ p.download_pdf.filename }}" title="{{ tr('download') }}: {{ version }}; {{ p.download_pdf.size_label }}" aria-label="{{ tr('download') }}: {{ p.title }} ({{ version }})">{{ icon('file-pdf') }}PDF</a>
       {% endif %}
       {% if p.cites %}
-      <a class="cite" href="{{ p.scholar_url }}" rel="noopener" title="Citations on Google Scholar">{{ icon('google-scholar') }}Cited by {{ p.cites }}</a>
+      <a class="cite" href="{{ p.scholar_url }}" rel="noopener" title="{{ tr('citation_link') }}">{{ icon('google-scholar') }}{{ tr('cited_by', count=p.cites) }}</a>
       {% endif %}
     </div>
     <div class="bibtex" id="bib-{{ p.id }}" hidden>
       <pre>{{ p.bibtex }}</pre>
-      <button class="btn copy-bib" type="button">{{ icon('copy') }}<span>Copy</span></button>
+      <button class="btn copy-bib" type="button" data-copy="{{ tr('copy') }}" data-copied="{{ tr('copied') }}">{{ icon('copy') }}<span>{{ tr('copy') }}</span></button>
     </div>
   </div>
 </article>

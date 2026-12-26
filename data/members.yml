@@ -29,12 +29,19 @@
   role: faculty
   photo: /images/avatar.jpg
   title: Professor, USTB
+  title_zh: 北京科技大学，教授
   research: [2D digital humans, Image editing, Digital art generation]
+  research_zh: [二维数字人, 图像编辑, 数字艺术生成]
   experience:
     - 2026–now  Professor, University of Science and Technology Beijing
     - 2022–2026 Associate Professor, ICT, CAS
     - 2020–2022 Assistant Professor, School of AI, Jilin University
     - 2013–2019 Ph.D., Institute of Automation, CAS
+  experience_zh:
+    - 2026–至今 教授，北京科技大学
+    - 2022–2026 副研究员，中国科学院计算技术研究所
+    - 2020–2022 助理教授，吉林大学人工智能学院
+    - 2013–2019 博士，中国科学院自动化研究所
   links:
     email: tfan.108@gmail.com
     scholar: https://scholar.google.com/citations?user=PdKElfwAAAAJ&hl=en
@@ -45,12 +52,19 @@
   role: faculty
   photo: https://dyy95.github.io/images/avatar.jpg
   title: Associate Professor, USTB
+  title_zh: 北京科技大学，副教授
   research: [Style transfer, Diffusion models & flow matching, Visual generative models]
+  research_zh: [风格迁移, 扩散模型与流匹配, 视觉生成模型]
   experience:
     - 2025-now  Associate Professor, University of Science and Technology Beijing
     - 2022-2025 Senior Engineer, Huawei
     - 2022      Ph.D., Institute of Automation, CAS
     - 2017      Bachelor's degree, University of Science and Technology Beijing
+  experience_zh:
+    - 2025–至今 副教授，北京科技大学
+    - 2022–2025 高级工程师，华为
+    - 2022 博士，中国科学院自动化研究所
+    - 2017 学士，北京科技大学
   links:
     homepage: https://dyy95.github.io/
     email: yingying.deng@ustb.edu.cn

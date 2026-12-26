@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block content %}
-<h1 class="page-title">Curriculum Vitae</h1>
+<h1 class="page-title">{{ tr('cv_title') }}</h1>
 {% for s in cv %}
 <section class="section cv-section">
   <h2 class="section-title">{% if s.icon %}{{ icon(s.icon, 'section-icon') }}{% endif %}{{ s.section }}</h2>
@@ -21,7 +21,7 @@
 </section>
 {% endfor %}
 <section class="section cv-section">
-  <h2 class="section-title">{{ icon('book-open', 'section-icon') }}Publications</h2>
-  <p>{{ stats.papers }} papers, including {{ stats.peer_reviewed }} peer-reviewed{% if stats.ccf_a %} ({{ stats.ccf_a }} in CCF-A venues){% endif %}.{% if stats.accepted_unpublished %} The peer-reviewed total includes {{ stats.accepted_unpublished }} accepted paper{{ 's' if stats.accepted_unpublished != 1 else '' }} awaiting publication.{% endif %} <a href="/publications/">Full list {{ icon('arrow-right') }}</a></p>
+  <h2 class="section-title">{{ icon('book-open', 'section-icon') }}{{ tr('publications') }}</h2>
+  <p>{{ tr('cv_publications', papers=stats.papers, peer_reviewed=stats.peer_reviewed, ccf_a=stats.ccf_a) }}{% if stats.accepted_unpublished %} {{ tr('cv_accepted', accepted=stats.accepted_unpublished) }}{% endif %} <a href="{{ url('/publications/') }}">{{ tr('full_list') }} {{ icon('arrow-right') }}</a></p>
 </section>
 {% endblock %}

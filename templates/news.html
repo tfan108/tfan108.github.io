@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block content %}
-<h1 class="page-title">News</h1>
+<h1 class="page-title">{{ tr('news') }}</h1>
 {% for year, items in news|groupby('date.year')|reverse %}
 <section class="section">
   <h2 class="section-title">{{ year }}</h2>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ html_lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +7,11 @@
 <meta name="description" content="{{ site.description }}">
 <meta name="author" content="{{ site.author.name }}">
 <link rel="canonical" href="{{ site.url.rstrip('/') }}{{ page_url }}">
+{% if page != '404' %}
+<link rel="alternate" hreflang="en" href="{{ site.url.rstrip('/') }}{{ english_url }}">
+<link rel="alternate" hreflang="zh-CN" href="{{ site.url.rstrip('/') }}{{ chinese_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ site.url.rstrip('/') }}{{ english_url }}">
+{% else %}<meta name="robots" content="noindex">{% endif %}
 <meta property="og:type" content="website">
 <meta property="og:title" content="{% if title %}{{ title }} · {% endif %}{{ site.title }}">
 <meta property="og:description" content="{{ site.description }}">
@@ -34,18 +39,19 @@
 </head>
 <body class="page-{{ page }}">
 {{ icons_svg }}
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">{{ tr('skip') }}</a>
 <header class="masthead">
   <div class="container masthead-inner">
-    <a class="site-title" href="/">{{ site.title }}</a>
-    <nav class="nav" id="site-nav" aria-label="Main">
+    <a class="site-title" href="{{ url('/') }}">{{ site.title }}</a>
+    <nav class="nav" id="site-nav" aria-label="{{ tr('main_nav') }}">
       {% for item in site.nav %}
       <a href="{{ item.url }}"{% if page_url.startswith(item.url) %} class="active" aria-current="page"{% endif %}>{{ item.title }}</a>
       {% endfor %}
     </nav>
     <div class="masthead-actions">
-      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">{{ icon('moon', 'show-light') }}{{ icon('sun', 'show-dark') }}</button>
-      <button class="icon-btn nav-toggle" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false">{{ icon('bars') }}</button>
+      <a class="language-switch" href="{{ alternate_url }}" lang="{{ 'en' if locale == 'zh' else 'zh-CN' }}" hreflang="{{ 'en' if locale == 'zh' else 'zh-CN' }}" rel="alternate" title="{{ tr('switch_language') }}" aria-label="{{ tr('switch_language') }}">{{ tr('language') }}</a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="{{ tr('theme') }}" title="{{ tr('theme') }}">{{ icon('moon', 'show-light') }}{{ icon('sun', 'show-dark') }}</button>
+      <button class="icon-btn nav-toggle" type="button" aria-label="{{ tr('menu') }}" aria-controls="site-nav" aria-expanded="false">{{ icon('bars') }}</button>
     </div>
   </div>
 </header>
@@ -63,7 +69,7 @@
   <div class="container">
     <span>© {{ build_date.year }} {{ site.author.name }}</span>
     <span class="sep">·</span>
-    <span>Last updated {{ build_date.isoformat() }}</span>
+    <span>{{ tr('last_updated') }} {{ build_date.isoformat() }}</span>
   </div>
 </footer>
 <script src="{{ asset('/assets/main.js') }}" defer></script>

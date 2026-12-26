@@ -5,6 +5,15 @@
 日常更新只需要改 `data/` 目录下的几个文本文件，保存并推送到 GitHub 后，大约 1 分钟网站自动更新。
 Google Scholar 引用数和 GitHub star 数每天自动抓取，不用手动维护。
 
+网站提供中英文两套页面：英文沿用根路径，中文为 `/zh/`。右上角“中文 / EN”可切换至对应页面，保留搜索关键词、页面锚点和深浅色设置。
+
+### 中英文内容维护
+
+- 首页、论文、团队、动态和 CV 均有中文版，使用同一份论文、下载、图片及引用统计；论文题名、作者署名和 BibTeX 保留原文。
+- 通用界面文案在 `data/i18n.yml`。`site.yml`、`news.yml`、`members.yml`、`cv.yml` 中的 `*_zh` 字段提供对应中文，未填写的字段沿用原文；金额根据同一份 RMB 数值转换为万元，避免两套金额分叉。
+- 中文简介与招生说明在 `data/pages/intro.zh.md`、`join-us.zh.md`。团队的 `name`、论文编号和锚点保持固定，`name_zh` 用于显示与搜索，不替换英文署名。
+- 构建后运行 `python scripts/verify_bilingual_site.py` 核验 10 个页面、双向切换链接、页面锚点、同一论文的 PDF/BibTeX 和统计；GitHub 发布时自动执行此检查。
+
 ```
 data/                  ← 日常只改这里
 ├── papers.yml         论文（新增论文就改这个）

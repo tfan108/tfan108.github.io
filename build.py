@@ -28,6 +28,7 @@ import markdown as _markdown
 import yaml
 from jinja2 import Environment, FileSystemLoader
 from markupsafe import Markup
+from i18n import PAGE_PATHS, localize, localized_url
 
 try:  # Pillow 可选：用于自动裁剪/压缩成员照片和论文缩略图
     from PIL import Image, ImageOps
@@ -431,7 +432,7 @@ def load_news(rep: Report) -> list[dict]:
         if not isinstance(r, dict):
             rep.error(where, "每条新闻应以 “- date: ...” 开头")
             continue
-        check_keys(rep, where, r, {"date", "text", "icon", "link", "pin"})
+        check_keys(rep, where, r, {"date", "text", "text_zh", "icon", "link", "pin"})
         d = r.get("date")
         if isinstance(d, (dt.date, dt.datetime)):
             date, precision = dt.date(d.year, d.month, d.day), "day"
@@ -452,8 +453,11 @@ def load_news(rep: Report) -> list[dict]:
         text = str(r["text"])
         if r.get("link"):
             text += f" [→]({r['link']})"
+        translated = str(r.get("text_zh") or r["text"])
+        if r.get("link"):
+            translated += f" [→]({r['link']})"
         items.append({"date": date, "precision": precision, "icon": r.get("icon") or "",
-                      "html": md_inline(text), "pin": bool(r.get("pin"))})
+                      "html": md_inline(text), "html_zh": md_inline(translated), "pin": bool(r.get("pin"))})
     items.sort(key=lambda x: x["date"], reverse=True)
     return items
 
@@ -472,7 +476,8 @@ def load_members(rep: Report, site: dict) -> list[dict]:
             rep.error(where, "每位成员应以 “- name: ...” 开头")
             continue
         check_keys(rep, where, r, {"name", "name_zh", "role", "photo", "since", "title", "research", "experience",
-                                   "links", "bio", "graduated", "destination", "hidden"})
+                                   "links", "bio", "graduated", "destination", "hidden",
+                                   "title_zh", "research_zh", "experience_zh", "bio_zh", "destination_zh"})
         if r.get("hidden"):
             continue
         if not r.get("name"):
@@ -501,12 +506,15 @@ def load_cv(rep: Report) -> list[dict]:
     out = []
     for s in raw:
         where = f"cv.yml 第 {s.get('__line__', '?')} 行"
-        check_keys(rep, where, s, {"section", "icon", "items"})
-        sec = {"section": s.get("section", ""), "icon": s.get("icon"), "items": []}
+        check_keys(rep, where, s, {"section", "section_zh", "icon", "items"})
+        sec = {"section": s.get("section", ""), "section_zh": s.get("section_zh", s.get("section", "")), "icon": s.get("icon"), "items": []}
         for it in s.get("items") or []:
-            check_keys(rep, f"cv.yml 第 {it.get('__line__', '?')} 行", it, {"title", "role", "org", "date", "badge", "details"})
+            keys = {"title", "role", "org", "date", "badge", "details"}
+            check_keys(rep, f"cv.yml 第 {it.get('__line__', '?')} 行", it, keys | {key + "_zh" for key in keys})
             it = strip_lines(it)
             it["details"] = [md_inline(d) for d in (it.get("details") or [])]
+            if "details_zh" in it:
+                it["details_zh"] = [md_inline(d) for d in it["details_zh"]]
             sec["items"].append(it)
         out.append(sec)
     return out
@@ -729,6 +737,8 @@ def build(serve_mode: bool = False) -> Report:
     papers = load_papers(rep, site, vlookup)
     news = load_news(rep)
     members = load_members(rep, site)
+    for paper in papers:
+        paper["author_aliases"] = [m["name_zh"] for m in members if m.get("name_zh") and m["name"] in paper["authors"]]
     cv = load_cv(rep)
     metrics = load_metrics(rep)
     attach_metrics(rep, papers, metrics, site)
@@ -782,7 +792,7 @@ def build(serve_mode: bool = False) -> Report:
         hits = [p for p in papers if p["venue_info"]["key"] in keys or (prefix and p["venue_info"]["name"].startswith(prefix))]
         for p in hits:
             p.setdefault("filters", []).append(fid)
-        filters.append({"id": fid, "label": f.get("label", fid), "count": len(hits)})
+        filters.append({"id": fid, "label": f.get("label", fid), "label_zh": f.get("label_zh", f.get("label", fid)), "count": len(hits)})
     for p in papers:
         p.setdefault("filters", [])
     stats = {
@@ -812,10 +822,45 @@ def build(serve_mode: bool = False) -> Report:
                        build_date=today, serve_mode=serve_mode, link_meta=LINK_META,
                        icons_svg=Markup((TEMPLATES / "partials" / "icons.svg").read_text(encoding="utf-8")))
 
+    translations = yaml.safe_load((DATA / "i18n.yml").read_text(encoding="utf-8"))
+
     def render(tpl: str, out: str, **ctx):
-        dst = OUT / out
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        dst.write_text(env.get_template(tpl).render(page_url="/" + out.removesuffix("index.html"), **ctx), encoding="utf-8")
+        base_url = "/" + out.removesuffix("index.html")
+        for locale in ("en", "zh"):
+            messages = translations[locale]
+
+            def tr(key, fallback=None, **values):
+                return str(messages.get(key, fallback if fallback is not None else translations["en"][key])).format(**values)
+
+            site_local = localize(site, locale)
+            for nav in site_local["nav"]:
+                nav["url"] = localized_url(nav["url"], locale)
+            content = localize(ctx, locale)
+            for field, filename in (("intro", "intro"), ("join", "join-us")):
+                if field in ctx:
+                    source = DATA / "pages" / f"{filename}{'.zh' if locale == 'zh' else ''}.md"
+                    content[field] = md(source.read_text(encoding="utf-8"))
+            for group in content.get("groups", []):
+                if group["id"] == "preprints":
+                    group["title"] = tr("preprints")
+                elif group["id"] == "accepted":
+                    group["title"] = tr("accepted_group")
+                elif group["id"].endswith("-"):
+                    group["title"] = tr("earlier", year=site["publications"]["merge_before"])
+            for representative in content.get("reps", []):
+                representative["text_html"] = md(representative.get("text"))
+            if ctx.get("title"):
+                content["title"] = tr("page_not_found" if ctx["page"] == "404" else ctx["page"])
+            target = ("zh/" if locale == "zh" else "") + out
+            dst = OUT / target
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_text(env.get_template(tpl).render(
+                **content, site=site_local, locale=locale, html_lang="zh-CN" if locale == "zh" else "en",
+                ui=messages, tr=tr, url=lambda path: localized_url(path, locale),
+                page_url=localized_url(base_url, locale),
+                english_url=localized_url(base_url, "en"), chinese_url=localized_url(base_url, "zh"),
+                alternate_url=localized_url(base_url, "en" if locale == "zh" else "zh"),
+            ), encoding="utf-8")
 
     intro = md((DATA / "pages" / "intro.md").read_text(encoding="utf-8")) if (DATA / "pages" / "intro.md").exists() else ""
     join = md((DATA / "pages" / "join-us.md").read_text(encoding="utf-8")) if (DATA / "pages" / "join-us.md").exists() else ""
@@ -848,7 +893,7 @@ def build(serve_mode: bool = False) -> Report:
 
     # sitemap / robots
     base = site["url"].rstrip("/")
-    urls = ["/", "/publications/", "/team/", "/news/", "/cv/"]
+    urls = [localized_url(path, locale) for locale in ("en", "zh") for path in PAGE_PATHS]
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{base}{u}</loc><lastmod>{today.isoformat()}</lastmod></url>\n" for u in urls)

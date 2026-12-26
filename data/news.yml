@@ -16,38 +16,47 @@
 - date: 2026-11
   icon: "🎉"
   text: "*AgentHOI: Multi-Agent Reasoning for Human-Object-Interaction Video Generation via Implicit Representation Alignment* was accepted by **ACM TOG**. Congratulations to Ziyao Huang!"
+  text_zh: "*AgentHOI: Multi-Agent Reasoning for Human-Object-Interaction Video Generation via Implicit Representation Alignment* 获 **ACM TOG** 接收，祝贺 Ziyao Huang！"
 
 - date: 2026-11
   icon: "🎉"
   text: "*Inversion-Free Style Transfer with Dual Rectified Flows* was accepted by **IEEE TIP**. Congratulations to Yingying Deng!"
+  text_zh: "*Inversion-Free Style Transfer with Dual Rectified Flows* 获 **IEEE TIP** 接收，祝贺邓盈盈！"
 
 - date: 2026-09
   icon: "🎉"
   text: "*Breaking the Uniformity Trap: Scaling Video Diffusion Model via SplitMoE* was accepted to **NeurIPS 2026** as a **Spotlight**. Congratulations to Yu Xu!"
+  text_zh: "*Breaking the Uniformity Trap: Scaling Video Diffusion Model via SplitMoE* 获 **NeurIPS 2026 Spotlight** 接收，祝贺 Yu Xu！"
 
 - date: 2026-09            # 日期请核对
   icon: "🧑‍⚖️"
   text: Serve as **Pacific Graphics (PG) 2026** TPC member.
+  text_zh: 担任 **Pacific Graphics (PG) 2026** 程序委员会委员。
 
 - date: 2026-08            # 日期请核对
   icon: "🎉"
   text: "*Beyond Pixels: Visual Metaphor Transfer via Schema-Driven Agentic Reasoning* was accepted to **SIGGRAPH Asia 2026**. Congratulations to Yu Xu!"
+  text_zh: "*Beyond Pixels: Visual Metaphor Transfer via Schema-Driven Agentic Reasoning* 获 **SIGGRAPH Asia 2026** 接收，祝贺 Yu Xu！"
 
 - date: 2026-09
   icon: "🎉"
   text: Joined the School of Computer and Communication Engineering, **University of Science and Technology Beijing (USTB)** as a Professor.
+  text_zh: 加入**北京科技大学计算机与通信工程学院**，任教授。
 
 - date: 2026-03            # 日期为迁移时估计，请核对
   icon: "🧑‍⚖️"
   text: Serve as **SIGGRAPH Asia 2026** TPC member.
+  text_zh: 担任 **SIGGRAPH Asia 2026** 程序委员会委员。
 
 - date: 2026-02            # 日期为迁移时估计，请核对
   icon: "🎉"
   text: "**4 papers** accepted to **CVPR 2026**: 2 in the main track and 2 in the Findings track."
+  text_zh: "**4 篇论文**获 **CVPR 2026** 接收，其中主会论文 2 篇、Findings 论文 2 篇。"
 
 - date: 2025-03            # 日期为迁移时估计，请核对
   icon: "🧑‍⚖️"
   text: Serve as **SIGGRAPH Asia 2025** TPC member.
+  text_zh: 担任 **SIGGRAPH Asia 2025** 程序委员会委员。
 
 # 以下是旧版首页自动生成过的几条，需要的话取消注释（删掉行首的 #）并填上日期：
 # - date: 2026-01

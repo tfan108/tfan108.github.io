@@ -1,0 +1,123 @@
+en:
+  home: Home
+  publications: Publications
+  team: Team
+  news: News
+  cv: CV
+  skip: Skip to content
+  main_nav: Main navigation
+  theme: Toggle dark mode
+  menu: Menu
+  language: 中文
+  switch_language: Switch to Chinese
+  last_updated: Last updated
+  all_news: All news
+  representative: Representative Works
+  join: Join Us
+  citations: Citations
+  h_index: h-index
+  i10_index: i10-index
+  papers: Papers
+  stars: GitHub stars
+  top_label: CCF-A / IEEE·ACM Trans.
+  top_title: "In parentheses: first-author or corresponding-author papers"
+  accepted_notice: "Total includes {accepted} accepted papers awaiting publication and {preprints} preprints. Accepted papers are listed separately below."
+  search: Search by title, author, venue or year
+  jump_year: Jump to year
+  filter_venue: Filter by venue
+  equal: Equal contribution
+  corresponding: Corresponding author
+  no_matching: No matching papers.
+  matching: "{count} matching"
+  citation_note: "Citation counts from Google Scholar, updated {scholar}. GitHub stars updated {github}."
+  accepted: Accepted, not yet published
+  preprints: Preprints
+  accepted_group: Accepted (not yet published)
+  earlier: "{year} and earlier"
+  code: Code
+  cited_by: "Cited by {count}"
+  citation_link: Citations on Google Scholar
+  download: Download PDF
+  copy: Copy
+  copied: Copied
+  homepage: Homepage
+  member_papers: "{count} papers"
+  cv_title: Curriculum Vitae
+  cv_publications: "{papers} papers, including {peer_reviewed} peer-reviewed ({ccf_a} in CCF-A venues)."
+  cv_accepted: "The peer-reviewed total includes {accepted} accepted papers awaiting publication."
+  full_list: Full list
+  page_not_found: Page not found
+  page_not_found_text: The page you are looking for does not exist. It may have moved during the site redesign.
+  link_project: Project
+  link_paper: Paper
+  link_video: Video
+  link_slides: Slides
+  link_poster: Poster
+  link_supp: Supp.
+  link_blog: Blog
+  versions: {}
+zh:
+  home: 首页
+  publications: 论文成果
+  team: 团队成员
+  news: 最新动态
+  cv: 个人履历
+  skip: 跳转到正文
+  main_nav: 主导航
+  theme: 切换深色与浅色模式
+  menu: 导航菜单
+  language: EN
+  switch_language: Switch to English
+  last_updated: 最后更新
+  all_news: 查看全部动态
+  representative: 代表性工作
+  join: 加入我们
+  citations: 总引用
+  h_index: h 指数
+  i10_index: i10 指数
+  papers: 篇论文
+  stars: 开源项目星标
+  top_label: CCF-A／IEEE·ACM 汇刊
+  top_title: 括号内为第一作者或通讯作者论文数
+  accepted_notice: "共含 {accepted} 篇已接收未发表论文和 {preprints} 篇预印本，已接收论文在下方单列。"
+  search: 按题名、作者、期刊会议或年份搜索
+  jump_year: 跳转至年份
+  filter_venue: 按期刊会议筛选
+  equal: 同等贡献
+  corresponding: 通讯作者
+  no_matching: 没有找到匹配的论文。
+  matching: "匹配 {count} 篇"
+  citation_note: "引用数据来源于 Google Scholar，更新于 {scholar}；GitHub 星标更新于 {github}。"
+  accepted: 已接收，尚未正式发表
+  preprints: 预印本
+  accepted_group: 已接收，尚未正式发表
+  earlier: "{year} 年及以前"
+  code: 代码
+  cited_by: "引用 {count} 次"
+  citation_link: 查看 Google Scholar 引用
+  download: 下载 PDF
+  copy: 复制
+  copied: 已复制
+  homepage: 个人主页
+  member_papers: "{count} 篇论文"
+  cv_title: 个人履历
+  cv_publications: "共 {papers} 篇论文，其中 {peer_reviewed} 篇经同行评审（含 CCF-A 论文 {ccf_a} 篇）。"
+  cv_accepted: "同行评审总数中含 {accepted} 篇已接收、尚未正式发表的论文。"
+  full_list: 查看全部论文
+  page_not_found: 页面未找到
+  page_not_found_text: 该页面不存在，或已在网站更新时迁移。请通过下方入口继续浏览。
+  link_project: 项目主页
+  link_paper: 论文
+  link_video: 视频
+  link_slides: 幻灯片
+  link_poster: 海报
+  link_supp: 补充材料
+  link_blog: 博客
+  versions:
+    arXiv preprint: arXiv 预印本
+    Publisher version: 出版社正式版
+    Published conference version: 正式会议版
+    Official conference open-access version (CVF): CVF 官方会议开放版
+    Author-hosted version: 作者公开版
+    Archived full text: 已归档全文
+    Archived copy (version not confirmed): 已归档副本（版本未确认）

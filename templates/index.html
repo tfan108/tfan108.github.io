@@ -4,20 +4,20 @@
 <div class="prose intro">{{ intro }}</div>
 
 <section class="section" id="news">
-  <h2 class="section-title"><span class="emoji">🔥</span>News</h2>
+  <h2 class="section-title"><span class="emoji">🔥</span>{{ tr('news') }}</h2>
   <ul class="news-list">
     {% for n in news %}
     {% include 'partials/news_item.html' %}
     {% endfor %}
   </ul>
   {% if news_total > news|length %}
-  <a class="more-link" href="/news/">All news {{ icon('arrow-right') }}</a>
+  <a class="more-link" href="{{ url('/news/') }}">{{ tr('all_news') }} {{ icon('arrow-right') }}</a>
   {% endif %}
 </section>
 
 {% if reps %}
 <section class="section" id="research">
-  <h2 class="section-title"><span class="emoji">🎨</span>Representative Works</h2>
+  <h2 class="section-title"><span class="emoji">🎨</span>{{ tr('representative') }}</h2>
   {% for r in reps %}
   <div class="rep">
     <h3 class="rep-title">{% if r.icon %}<span class="emoji">{{ r.icon }}</span>{% endif %}{{ r.title }}</h3>
@@ -28,7 +28,7 @@
     {% if r.paper_objs %}
     <ul class="rep-papers">
       {% for p in r.paper_objs %}
-      <li><span class="badge venue">{{ p.venue_info.label }}{% if p.venue_info.type != 'preprint' and p.year %} {{ p.year }}{% endif %}</span>{% if p.is_accepted %}<span class="badge note">Accepted, not yet published</span>{% endif %}<a href="/publications/#{{ p.id }}">{{ p.title }}</a>{% if p.stars %}<span class="mini-stat" title="GitHub stars">{{ icon('star') }}{{ p.stars|num }}</span>{% endif %}</li>
+      <li><span class="badge venue">{{ p.venue_info.label }}{% if p.venue_info.type != 'preprint' and p.year %} {{ p.year }}{% endif %}</span>{% if p.is_accepted %}<span class="badge note">{{ tr('accepted') }}</span>{% endif %}<a href="{{ url('/publications/') }}#{{ p.id }}">{{ p.title }}</a>{% if p.stars %}<span class="mini-stat" title="{{ tr('stars') }}">{{ icon('star') }}{{ p.stars|num }}</span>{% endif %}</li>
       {% endfor %}
     </ul>
     {% endif %}
@@ -39,7 +39,7 @@
 
 {% if join %}
 <section class="section" id="join">
-  <h2 class="section-title"><span class="emoji">📢</span>Join Us</h2>
+  <h2 class="section-title"><span class="emoji">📢</span>{{ tr('join') }}</h2>
   <div class="prose">{{ join }}</div>
 </section>
 {% endif %}
